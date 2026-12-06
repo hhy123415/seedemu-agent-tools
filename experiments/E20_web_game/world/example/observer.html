@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>游戏观察者</title>
+<style>
+  :root {color-scheme:dark;font:100%/1.55 "DM Sans",system-ui,sans-serif;background:#111c20;color:#edf4ef}
+  body {max-width:76rem;margin:auto;padding:clamp(1rem,4vw,3rem)}
+  header {display:flex;align-items:baseline;justify-content:space-between;gap:1rem}
+  h1 {font-size:clamp(1.5rem,4vw,2.6rem);margin:.4rem 0} h2 {font-size:1.15rem}
+  #status,time {color:#b5c8c7;font-size:.9rem}
+  .layout {display:grid;grid-template-columns:3fr 2fr;gap:2rem}
+  .street-map {width:100%;height:23rem;background:#19292d;border:1px solid #34494d}
+  .roads {stroke:#73898e}.centerlines {stroke:#c4d2ce;stroke-width:.28;stroke-dasharray:1.3 1.5}
+  .buildings {fill:#d3a66d}.fixed-item {fill:#a3cf79}.pickable {fill:#f39ecb}
+  .player-marker {fill:#53edcc;stroke:#123b35;stroke-width:.35}
+  table {border-collapse:collapse;width:100%;text-align:left} th,td {padding:.65rem .4rem;border-bottom:1px solid #314345}
+  ol {padding:0;list-style:none} li {padding:.55rem 0;border-top:1px solid #314345}
+  pre {font:inherit;white-space:pre-wrap;overflow-wrap:anywhere;color:#c2d8d3;margin:.5rem 1rem}
+  summary {cursor:pointer} @media(max-width:48rem){.layout{grid-template-columns:1fr;gap:0}.street-map{height:18rem}}
+</style>
+<header><h1>游戏观察者</h1><span id="status" role="status">连接中…</span></header>
+<main><div class="layout"><section><h2 id="world">街区地图</h2><div id="map"></div></section>
+<section><h2>玩家位置与背包</h2><table><thead><tr><th>Agent</th><th>坐标</th><th>背包</th></tr></thead>
+<tbody id="agents"></tbody></table></section></div>
+<section><h2>最近行动</h2><p id="empty">等待游戏命令…</p><ol id="actions"></ol></section></main>
+<script>
+  const byId = id => document.getElementById(id);
+  function element(tag, text) {
+    const node = document.createElement(tag);
+    node.textContent = text;
+    return node;
+  }
+  let lastActions;
+  async function refresh() {
+    try {
+      const response = await fetch('/api/state', {cache:'no-store'});
+      if (!response.ok) throw Error();
+      const data = await response.json();
+      byId('world').textContent = data.world;
+      const svg = new DOMParser().parseFromString(data.map, 'image/svg+xml').documentElement;
+      byId('map').replaceChildren(document.importNode(svg, true));
+      byId('agents').replaceChildren(...data.agents.map(agent => {
+        const row = document.createElement('tr');
+        for (const value of [agent.name, agent.position.join(', ') + ' ' + data.unit, agent.inventory.join('、') || '空'])
+          row.append(element('td', value));
+        return row;
+      }));
+      const actions = JSON.stringify(data.actions);
+      if (actions !== lastActions) {
+        const open = new Set([...document.querySelectorAll('details[open]')].map(d => d.dataset.key));
+        byId('actions').replaceChildren(...data.actions.reverse().map(action => {
+          const item = document.createElement('li'), detail = document.createElement('details');
+          detail.dataset.key = JSON.stringify(action);
+          detail.open = open.has(detail.dataset.key);
+          const time = new Date(action.time).toLocaleTimeString();
+          detail.append(element('summary', time + ' · ' + action.name + ' › ' + action.command), element('pre', action.result));
+          item.append(detail);
+          return item;
+        }));
+        byId('empty').hidden = data.actions.length > 0;
+        lastActions = actions;
+      }
+      byId('status').textContent = data.agents.length + ' 位玩家 · 已同步';
+    } catch {
+      byId('status').textContent = '连接中断，正在重试…';
+    } finally { setTimeout(refresh, 1000); }
+  }
+  refresh();
+</script>
+</html>

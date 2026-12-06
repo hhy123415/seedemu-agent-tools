@@ -85,15 +85,19 @@ def paid_orders(log, shop='shop'):
 def public_profile(configuration):
     """Expose identities and provider names, leaving connection secrets local."""
     persona = configuration.get('persona', {})
+    providers = []
+    for namespace, settings in configuration.get('tool_config', {}).items():
+        if isinstance(settings.get('url'), str):
+            providers.append({'namespace': namespace, 'id': namespace, 'name': namespace})
+        else:
+            providers.extend({'namespace': namespace, 'id': identity, 'name': instance.get('name', identity)}
+                             for identity, instance in settings.items() if isinstance(instance, dict))
     return {'name': configuration['identity'],
             'display_name': persona.get('name', configuration['identity']),
             'tools': configuration.get('allowed_tools', []),
             'description': persona.get('background', persona.get('task', '')),
             'mode': persona.get('mode', 'legacy'),
-            'providers': [{'namespace': namespace, 'id': identity,
-                           'name': settings.get('name', identity)}
-                          for namespace, providers in configuration.get('tool_config', {}).items()
-                          for identity, settings in providers.items()]}
+            'providers': providers}
 
 
 # Read local events and public persona fields; never framework memory.
@@ -352,7 +356,7 @@ class Observer:
         self.agents = discover(self.output)
         if not self.agents:
             raise ValueError(
-                'No compiled agents found. Run python3 virtual_world_with_agents.py first, or specify --output.')
+                'No compiled agents found. Generate the experiment first, or specify --output.')
         endpoint = self.docker('context', 'inspect', '--format', '{{.Endpoints.docker.Host}}').strip()
         scheme, _, self.socket_path = endpoint.partition('://')
         if scheme != 'unix' or not self.socket_path:
@@ -490,7 +494,7 @@ class Observer:
             return {**self.snapshot, 'resources': self.resources}
 
 
-def make_handler(observer):
+def make_handler(observer, dashboard=HERE / 'dashboard'):
     class Handler(BaseHTTPRequestHandler):
         def do_GET(self):
             try:
@@ -506,7 +510,7 @@ def make_handler(observer):
                 content_type = 'application/json'
             elif path in ('/', '/app.js', '/style.css'):
                 name = {'/': 'index.html', '/app.js': 'app.js', '/style.css': 'style.css'}[path]
-                data = (HERE / 'dashboard' / name).read_bytes()
+                data = (dashboard / name).read_bytes()
                 content_type = {'/': 'text/html', '/app.js': 'text/javascript',
                                 '/style.css': 'text/css'}[path]
             else:
@@ -527,10 +531,11 @@ def make_handler(observer):
     return Handler
 
 
-def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output', type=Path, default=HERE / 'output')
-    parser.add_argument('--port', type=int, default=8090)
+def main(*, default_output=HERE / 'output', default_port=8090, dashboard=HERE / 'dashboard',
+         description=__doc__):
+    parser = argparse.ArgumentParser(description=description)
+    parser.add_argument('--output', type=Path, default=default_output)
+    parser.add_argument('--port', type=int, default=default_port)
     args = parser.parse_args()
     if not 1 <= args.port <= 65535:
         parser.error('port must be between 1 and 65535')
@@ -539,7 +544,7 @@ def main():
     except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
         parser.error(str(error))
     try:
-        server = ThreadingHTTPServer(('127.0.0.1', args.port), make_handler(observer))
+        server = ThreadingHTTPServer(('127.0.0.1', args.port), make_handler(observer, dashboard))
     except OSError as error:
         if error.errno == errno.EADDRINUSE:
             parser.error(

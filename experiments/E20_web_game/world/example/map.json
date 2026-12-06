@@ -1,0 +1,1753 @@
+{
+  "name": "随机街区",
+  "unit": "m",
+  "roads": [
+    {
+      "id": "road_1",
+      "name": "道路 1",
+      "start": [
+        0.0,
+        0.0,
+        0
+      ],
+      "end": [
+        40.0,
+        0.0,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_2",
+      "name": "道路 2",
+      "start": [
+        0.0,
+        0.0,
+        0
+      ],
+      "end": [
+        0.0,
+        16.766994874229113,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_3",
+      "name": "道路 3",
+      "start": [
+        40.0,
+        0.0,
+        0
+      ],
+      "end": [
+        80.0,
+        0.0,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_4",
+      "name": "道路 4",
+      "start": [
+        40.0,
+        -40.0,
+        0
+      ],
+      "end": [
+        40.0,
+        0.0,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_5",
+      "name": "道路 5",
+      "start": [
+        40.0,
+        -40.0,
+        0
+      ],
+      "end": [
+        52.18637974803603,
+        -40.0,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_6",
+      "name": "道路 6",
+      "start": [
+        40.0,
+        -40.0,
+        0
+      ],
+      "end": [
+        40.0,
+        -55.053552881033625,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_7",
+      "name": "道路 7",
+      "start": [
+        40.0,
+        -40.0,
+        0
+      ],
+      "end": [
+        29.734640303161363,
+        -40.0,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_8",
+      "name": "道路 8",
+      "start": [
+        -40.0,
+        0.0,
+        0
+      ],
+      "end": [
+        0.0,
+        0.0,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_9",
+      "name": "道路 9",
+      "start": [
+        -40.0,
+        0.0,
+        0
+      ],
+      "end": [
+        -52.204406220406966,
+        0.0,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_10",
+      "name": "道路 10",
+      "start": [
+        80.0,
+        0.0,
+        0
+      ],
+      "end": [
+        93.40250516517992,
+        0.0,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_11",
+      "name": "道路 11",
+      "start": [
+        80.0,
+        0.0,
+        0
+      ],
+      "end": [
+        80.0,
+        -11.554794998117815,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_12",
+      "name": "道路 12",
+      "start": [
+        80.0,
+        0.0,
+        0
+      ],
+      "end": [
+        80.0,
+        19.57213072206781,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_13",
+      "name": "道路 13",
+      "start": [
+        -40.0,
+        -40.0,
+        0
+      ],
+      "end": [
+        -40.0,
+        0.0,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_14",
+      "name": "道路 14",
+      "start": [
+        -40.0,
+        -40.0,
+        0
+      ],
+      "end": [
+        -29.03283623166536,
+        -40.0,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_15",
+      "name": "道路 15",
+      "start": [
+        -40.0,
+        -40.0,
+        0
+      ],
+      "end": [
+        -40.0,
+        -58.4749436634746,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    },
+    {
+      "id": "road_16",
+      "name": "道路 16",
+      "start": [
+        -40.0,
+        -40.0,
+        0
+      ],
+      "end": [
+        -56.03726031366891,
+        -40.0,
+        0
+      ],
+      "width": 8,
+      "description": "路面铺着灰色石砖。"
+    }
+  ],
+  "buildings": [
+    {
+      "id": "building_1",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          8.0,
+          -10.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_2",
+      "name": "住宅楼",
+      "transform": {
+        "base_center": [
+          20.0,
+          -11.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "一排阳台朝向街道。",
+      "footprint": [
+        [
+          -5.0,
+          -6.0
+        ],
+        [
+          5.0,
+          -6.0
+        ],
+        [
+          5.0,
+          6.0
+        ],
+        [
+          -5.0,
+          6.0
+        ]
+      ]
+    },
+    {
+      "id": "building_3",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          11.0,
+          10.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 270.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_4",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          20.0,
+          10.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 270.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_5",
+      "name": "咖啡馆",
+      "transform": {
+        "base_center": [
+          30.0,
+          9.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 270.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "沿街的窗边摆着几张小桌。",
+      "footprint": [
+        [
+          -3.0,
+          -4.0
+        ],
+        [
+          3.0,
+          -4.0
+        ],
+        [
+          3.0,
+          4.0
+        ],
+        [
+          -3.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "id": "building_6",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          51.0,
+          -10.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_7",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          60.0,
+          -10.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_8",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          69.0,
+          -10.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_9",
+      "name": "咖啡馆",
+      "transform": {
+        "base_center": [
+          49.0,
+          9.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 270.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "沿街的窗边摆着几张小桌。",
+      "footprint": [
+        [
+          -3.0,
+          -4.0
+        ],
+        [
+          3.0,
+          -4.0
+        ],
+        [
+          3.0,
+          4.0
+        ],
+        [
+          -3.0,
+          4.0
+        ]
+      ]
+    },
+    {
+      "id": "building_10",
+      "name": "住宅楼",
+      "transform": {
+        "base_center": [
+          62.0,
+          11.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 270.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "一排阳台朝向街道。",
+      "footprint": [
+        [
+          -5.0,
+          -6.0
+        ],
+        [
+          5.0,
+          -6.0
+        ],
+        [
+          5.0,
+          6.0
+        ],
+        [
+          -5.0,
+          6.0
+        ]
+      ]
+    },
+    {
+      "id": "building_11",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          50.0,
+          -29.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 180.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_12",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          50.0,
+          -20.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 180.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_13",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          30.0,
+          -29.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_14",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          -29.0,
+          -10.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_15",
+      "name": "住宅楼",
+      "transform": {
+        "base_center": [
+          -17.0,
+          -11.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "一排阳台朝向街道。",
+      "footprint": [
+        [
+          -5.0,
+          -6.0
+        ],
+        [
+          5.0,
+          -6.0
+        ],
+        [
+          5.0,
+          6.0
+        ],
+        [
+          -5.0,
+          6.0
+        ]
+      ]
+    },
+    {
+      "id": "building_16",
+      "name": "住宅楼",
+      "transform": {
+        "base_center": [
+          -29.0,
+          11.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 270.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "一排阳台朝向街道。",
+      "footprint": [
+        [
+          -5.0,
+          -6.0
+        ],
+        [
+          5.0,
+          -6.0
+        ],
+        [
+          5.0,
+          6.0
+        ],
+        [
+          -5.0,
+          6.0
+        ]
+      ]
+    },
+    {
+      "id": "building_17",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          -17.0,
+          10.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 270.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_18",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          90.0,
+          11.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 180.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_19",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          -30.0,
+          -29.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 180.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_20",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          -30.0,
+          -20.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 180.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    },
+    {
+      "id": "building_21",
+      "name": "住宅楼",
+      "transform": {
+        "base_center": [
+          -51.0,
+          -26.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "一排阳台朝向街道。",
+      "footprint": [
+        [
+          -5.0,
+          -6.0
+        ],
+        [
+          5.0,
+          -6.0
+        ],
+        [
+          5.0,
+          6.0
+        ],
+        [
+          -5.0,
+          6.0
+        ]
+      ]
+    },
+    {
+      "id": "building_22",
+      "name": "书店",
+      "transform": {
+        "base_center": [
+          -50.0,
+          -14.0,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "橱窗里陈列着新到的书。",
+      "footprint": [
+        [
+          -4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          -3.0
+        ],
+        [
+          4.0,
+          3.0
+        ],
+        [
+          -4.0,
+          3.0
+        ]
+      ]
+    }
+  ],
+  "items": [
+    {
+      "id": "cafe_bench",
+      "name": "bench_model_free",
+      "transform": {
+        "base_center": [
+          5.10277,
+          19.88972,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0.0,
+          "yaw": -180.0,
+          "roll": 0.0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
+      "description": "咖啡馆门前的一张长椅，可供路人歇脚。",
+      "pickable": false
+    },
+    {
+      "id": "item_1",
+      "name": "行道树",
+      "transform": {
+        "base_center": [
+          -49.321643278445634,
+          6.4658532608335815,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": -90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "枝叶在路边投下一片树荫。",
+      "pickable": false
+    },
+    {
+      "id": "item_2",
+      "name": "行道树",
+      "transform": {
+        "base_center": [
+          45.60016841500895,
+          -50.15282738980929,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": -180.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "枝叶在路边投下一片树荫。",
+      "pickable": false
+    },
+    {
+      "id": "item_3",
+      "name": "行道树",
+      "transform": {
+        "base_center": [
+          30.996847037253623,
+          -45.28397849773573,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "枝叶在路边投下一片树荫。",
+      "pickable": false
+    },
+    {
+      "id": "item_4",
+      "name": "行道树",
+      "transform": {
+        "base_center": [
+          6.851608375162868,
+          11.821891911008425,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 180.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "枝叶在路边投下一片树荫。",
+      "pickable": false
+    },
+    {
+      "id": "item_5",
+      "name": "行道树",
+      "transform": {
+        "base_center": [
+          -9.56878938187197,
+          -6.639571897827265,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "枝叶在路边投下一片树荫。",
+      "pickable": false
+    },
+    {
+      "id": "item_6",
+      "name": "街边长椅",
+      "transform": {
+        "base_center": [
+          33.45576800032408,
+          -24.507253938527356,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": -0.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
+      "description": "供行人休息的长椅。",
+      "pickable": false
+    },
+    {
+      "id": "item_7",
+      "name": "街边长椅",
+      "transform": {
+        "base_center": [
+          34.30587551122853,
+          -47.95876717986421,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 0.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
+      "description": "供行人休息的长椅。",
+      "pickable": false
+    },
+    {
+      "id": "item_8",
+      "name": "行道树",
+      "transform": {
+        "base_center": [
+          -48.67223514868467,
+          -6.716081190484459,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "枝叶在路边投下一片树荫。",
+      "pickable": false
+    },
+    {
+      "id": "item_9",
+      "name": "行道树",
+      "transform": {
+        "base_center": [
+          33.38499517328956,
+          -5.846190632235505,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": -0.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "枝叶在路边投下一片树荫。",
+      "pickable": false
+    },
+    {
+      "id": "item_10",
+      "name": "口袋书",
+      "transform": {
+        "base_center": [
+          23.918205544625064,
+          4.435058136294498,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": -90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "一本可以随身携带的小书。",
+      "pickable": true
+    },
+    {
+      "id": "item_11",
+      "name": "行道树",
+      "transform": {
+        "base_center": [
+          74.46898584139149,
+          16.51676008101453,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": -0.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "枝叶在路边投下一片树荫。",
+      "pickable": false
+    },
+    {
+      "id": "item_12",
+      "name": "行道树",
+      "transform": {
+        "base_center": [
+          -5.56003331040565,
+          -5.254176213722182,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "枝叶在路边投下一片树荫。",
+      "pickable": false
+    },
+    {
+      "id": "item_13",
+      "name": "街边长椅",
+      "transform": {
+        "base_center": [
+          -52.32832152889676,
+          -34.36889536390043,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": -90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
+      "description": "供行人休息的长椅。",
+      "pickable": false
+    },
+    {
+      "id": "item_14",
+      "name": "行道树",
+      "transform": {
+        "base_center": [
+          -30.259527308522554,
+          -46.38330815107442,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "枝叶在路边投下一片树荫。",
+      "pickable": false
+    },
+    {
+      "id": "item_15",
+      "name": "口袋书",
+      "transform": {
+        "base_center": [
+          23.497025250906436,
+          -5.459192205938632,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "一本可以随身携带的小书。",
+      "pickable": true
+    },
+    {
+      "id": "item_16",
+      "name": "行道树",
+      "transform": {
+        "base_center": [
+          3.611935885545043,
+          -5.512095210860078,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "枝叶在路边投下一片树荫。",
+      "pickable": false
+    },
+    {
+      "id": "item_17",
+      "name": "街边长椅",
+      "transform": {
+        "base_center": [
+          -34.79892318507768,
+          -46.61205618512794,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
+      "description": "供行人休息的长椅。",
+      "pickable": false
+    },
+    {
+      "id": "item_18",
+      "name": "口袋书",
+      "transform": {
+        "base_center": [
+          45.36531435703862,
+          -29.95320917675669,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 180.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "一本可以随身携带的小书。",
+      "pickable": true
+    },
+    {
+      "id": "item_19",
+      "name": "街边长椅",
+      "transform": {
+        "base_center": [
+          45.328693936143644,
+          -33.767269476878255,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": -90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
+      "description": "供行人休息的长椅。",
+      "pickable": false
+    },
+    {
+      "id": "item_20",
+      "name": "口袋书",
+      "transform": {
+        "base_center": [
+          57.74797750411689,
+          -4.491058993144787,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "一本可以随身携带的小书。",
+      "pickable": true
+    },
+    {
+      "id": "item_21",
+      "name": "街边长椅",
+      "transform": {
+        "base_center": [
+          -47.76441005004691,
+          -47.02439715791899,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
+      "description": "供行人休息的长椅。",
+      "pickable": false
+    },
+    {
+      "id": "item_22",
+      "name": "行道树",
+      "transform": {
+        "base_center": [
+          45.577365504709874,
+          -45.9227402728508,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": -180.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "枝叶在路边投下一片树荫。",
+      "pickable": false
+    },
+    {
+      "id": "item_23",
+      "name": "街边长椅",
+      "transform": {
+        "base_center": [
+          -48.0575015707015,
+          -34.49761675648837,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": -90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
+      "description": "供行人休息的长椅。",
+      "pickable": false
+    },
+    {
+      "id": "item_24",
+      "name": "街边长椅",
+      "transform": {
+        "base_center": [
+          73.21047970493896,
+          -6.47106319161005,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
+      "description": "供行人休息的长椅。",
+      "pickable": false
+    },
+    {
+      "id": "item_25",
+      "name": "口袋书",
+      "transform": {
+        "base_center": [
+          -23.810488167796215,
+          -5.442054303512979,
+          0.0
+        ],
+        "rotation": {
+          "pitch": 0,
+          "yaw": 90.0,
+          "roll": 0
+        },
+        "scale": [
+          1.0,
+          1.0,
+          1.0
+        ]
+      },
+      "description": "一本可以随身携带的小书。",
+      "pickable": true
+    }
+  ]
+}

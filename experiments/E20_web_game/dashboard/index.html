@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>E20 · Agent 监控</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body><main>
+  <header><h1>E20 · Agent 监控</h1><a href="http://127.0.0.1:8090/">打开游戏观察页 ↗</a></header>
+  <p id="updated" role="status">正在读取运行状态…</p>
+  <section><h2>五位居民</h2>
+    <div class="scroll"><table><thead><tr><th>Agent</th><th>状态</th><th>轮次</th><th>下次唤醒</th><th>最近错误</th></tr></thead>
+    <tbody id="agents"></tbody></table></div>
+  </section>
+  <section><h2>游戏命令</h2><p id="empty">等待游戏命令…</p>
+    <div class="scroll"><table id="commands" hidden><thead><tr><th>调用时间</th><th>Agent</th><th>命令</th><th>状态</th><th>返回结果</th></tr></thead>
+    <tbody id="calls"></tbody></table></div>
+  </section>
+</main></body>
+</html>
