@@ -1,6 +1,8 @@
 # Life in the virtual world
 
 Adds five continuously running residents to [H99](../../examples/H99_virtual_world/).
+H99 also deploys domain registration and DNS hosting. This experiment does not
+yet provide domain-management tools to residents; use the registrar website.
 Each has their own email, wallet and bank account, with the same available tools.
 [people.json](people.json) describes personalities and personal accounts, without
 assigned purchases or required transactions. Carol runs a digital shop; the other
@@ -8,8 +10,10 @@ residents decide whether to buy. The framework is selected through its deploymen
 
 ```sh
 # First run only:
+python3 -m pip install -r ../../requirements.txt
 cp .env.example .env
 # Fill LLM_API_KEY, LLM_BASE_URL and LLM_MODEL.
+docker build -t emuvista/stock-api:0.1.0 ../../services/StockService
 python3 virtual_world_with_agents.py
 cd output
 DOCKER_BUILDKIT=0 docker compose build
@@ -17,7 +21,23 @@ cd ..
 python3 start.py
 ```
 
+The default uses the full topology and installs all H99 systems. For a smaller
+run, replace the compile command above:
+
+```sh
+python3 virtual_world_with_agents.py --topology compact --services email chat
+```
+
+Omit `--services` to install all systems on the compact network, or pass it
+without names for a network with residents and DNS. See [H99](../../examples/H99_virtual_world/)
+for service names and dependencies. Residents receive accounts and tools for
+the installed systems. Build the Stock API image only when stocks are included.
+
 The entrypoint requires `.env` in this directory and reports an error if it is missing.
+Use the same Python environment for dependency installation and startup.
+On the Docker host, run `sudo sysctl -w net.bridge.bridge-nf-call-iptables=0`
+as required by [H00](../../examples/H00_mini_internet/). Bridge filtering otherwise
+blocks routed DNS and application traffic between autonomous systems.
 
 `start.py` starts infrastructure, waits for initializers and healthy services,
 then starts residents. It reads the generated Compose file and Bundle deployment
@@ -49,9 +69,8 @@ Reusing the same `--state` directory when regenerating also preserves applicatio
 credentials. Regeneration can change image contents; build again
 after regenerating or changing code.
 
-Stop an existing deployment before recompiling. Existing deployments need
-regeneration, rebuilt agent images and recreated agent
-containers to use the new behavior. Keep your existing `.env`. The model endpoint
+Before recompiling, run `docker compose down` from the current `output` directory.
+Then regenerate and rebuild the deployment. Keep your existing `.env`. The model endpoint
 must support Chat Completions tool calling and be reachable from the simulated
 network. E99 enables H00's optional external IPv4 gateway. Set `LLM_BASE_URL`
 to your model server's reachable IPv4 address, such as `http://<server-ip>:8000/v1`.
@@ -66,13 +85,68 @@ python3 monitor.py
 ```
 
 Open **http://localhost:8090** to see current intentions, thinking, tool calls,
-rest periods, wake times, reflections and failures. Select an agent and tool, then
+rest periods, wake times, reflections and failures. **Container resources**
+shows the project's combined CPU and memory usage and a per-container table
+sortable by either metric. Run the observer on the Linux Docker host with
+access to the local Docker socket and cgroup v2. Resource counters are sampled
+about every ten seconds. CPU usage of 100% corresponds to one logical CPU and
+appears after two samples. Select an agent and tool, then
 a call to inspect all business arguments and full results. Email bodies have a
-readable preview. Passwords, verification codes and access tokens stay hidden.
+readable preview. The world activity cards group calls by system and filter the
+call table. Chat messages and cloud file transfers/shares have dedicated panels;
+text files also have a preview. Stock observations show cash, holdings, order
+statuses, bank funding and market results. Click a business record or observation
+time to open its complete tool call. Each stock value retains its observation
+time; pending orders or deposits are not presented as completed transactions.
+These views use the retained tool logs, not live polling of business accounts.
+Passwords, verification codes and access tokens stay hidden.
 The observer reads events and business orders, not framework memory. Historical
 details absent from events cannot be reconstructed. Closing the observer leaves
 the world running. Use `--port 8091` if its default port is occupied. Older running
 images still show their earlier behavior until rebuilt and recreated.
+
+## Generated personas
+
+Prepare the five seed stories and `seeds.json` using the
+[resident interview instructions](../../docs/park-style-interviews.md#download-the-five-alterity-stories).
+Then, from this E99 directory, generate a short interview and Wiki for each resident:
+
+```sh
+python3 ../../workflows/park-style-interviews/generate_interview.py \
+  --people-file people.json \
+  --seed-manifest ../../.runtime/e99-park-interviews/seeds.json \
+  --env-file .env --max-followups 0 --same-model \
+  --output-dir ../../.runtime/e99-park-interviews/interviews --resume
+```
+
+Stop the existing world before recompiling with those personas:
+
+```sh
+cd output
+docker compose down
+cd ..
+python3 virtual_world_with_agents.py --personas ../../.runtime/e99-park-interviews/interviews
+cd output
+DOCKER_BUILDKIT=0 docker compose build
+cd ..
+python3 start.py
+```
+
+`--personas` matches each resident by UUID and copies their Markdown files to
+`/opt/emuvista-agent/persona` inside their container. The `wiki/` and `raw/`
+directories keep their relative paths. The system prompt includes the short
+background and the Wiki entry point. The Agent uses `persona.read` to open a page
+when it needs more context. Call results appear in the monitor's tool activity.
+
+For example, the Agent opens `wiki/index.md` and then follows a topic page. If
+that page links to `../../raw/interview.md#q003`, the Agent passes the link as
+`path` and the topic's path as `relative_to`. The tool returns just question 3
+and its answer. Longer reads return a continuation offset.
+
+Without `--personas`, E99 uses the original backgrounds. Generation is a separate
+step and compilation makes no model requests. Use fresh state to try new personas;
+`--resume` resumes generation, while E99's `--state` preserves the running world's
+data and Agent memory.
 
 ## Resident behavior
 
@@ -189,8 +263,9 @@ AgentService's shared ClockServer runs in a separate container at
 before each model decision; it is not an Agent tool. `start.py` treats the clock
 as infrastructure and waits for its image health check before starting Agents.
 
-Agents use H99's internal domain names over HTTP, SMTP and IMAP. Host browsers
-use HTTP on the mapped `localhost` ports. See H99 for the URL table.
+Agents use H99's internal domain names over HTTP, SMTP and IMAP. The Stock API
+uses HTTPS with its pinned certificate. Host browsers use the mapped `localhost`
+ports. See H99 for the URL table.
 
 Residents can query their own cards at South Bank or North Bank with `bank.cards`,
 choose a bank from `payment.banks`, and bind a specific card with `world.link_card`.
@@ -272,3 +347,19 @@ After upgrading from the intermediary-account payment version, regenerate the
 deployment with fresh state. Rebuild the four customized application images
 listed in [docker_images](../../docker_images/README.md), then rebuild the generated
 Compose services before starting.
+
+H99 also supplies cloud storage, chat and the stock market. Each resident receives
+a personal cloud account and credentials for registering with chat and stocks.
+The cloud, chat and stock tool packages are copied into every Agent container.
+Stocks connect to both banks and the shared email service. No extra demo agents
+or DshAgentService are started. Use `stock.register` and `stock.verify_email`
+before stock operations; use `chat.register` once before chat operations.
+
+When stocks are selected, build the Stock API image before building the generated world:
+
+```sh
+docker build -t emuvista/stock-api:0.1.0 ../../services/StockService
+```
+
+`start.py` waits for the venue's database migration as well as the other system
+initializers before starting the five residents.
