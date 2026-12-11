@@ -5,9 +5,9 @@ from pathlib import Path
 
 
 if __package__:
-    from .map_objects import Building, Item, Player, Road, Rotation, Transform, Vector3
+    from .map_objects import Building, Item, Player, Road, RoadSurface, Rotation, Transform, Vector3
 else:
-    from map_objects import Building, Item, Player, Road, Rotation, Transform, Vector3
+    from map_objects import Building, Item, Player, Road, RoadSurface, Rotation, Transform, Vector3
 
 
 @dataclass
@@ -18,6 +18,7 @@ class WorldMap:
     buildings: list[Building] = field(default_factory=list)
     items: list[Item] = field(default_factory=list)
     player: Player | None = None
+    road_surfaces: list[RoadSurface] | None = None
 
     @classmethod
     def load(cls, path: Path) -> "WorldMap":
@@ -47,6 +48,8 @@ class WorldMap:
         return cls(
             name=data["name"], unit=data.get("unit", "m"),
             roads=[Road(**record) for record in data.get("roads", [])],
+            road_surfaces=([RoadSurface(**record) for record in data["road_surfaces"]]
+                           if "road_surfaces" in data else None),
             buildings=[placed_object(Building, record) for record in data.get("buildings", [])],
             items=[placed_object(Item, record) for record in data.get("items", [])],
             player=player,

@@ -2,10 +2,14 @@ const byId = id => document.getElementById(id);
 const statuses = {starting:'启动中', running:'思考或行动中', calling_tool:'调用工具中', resting:'休息中',
   recovering:'等待重试', failed:'失败', completed:'已完成', stopped:'已停止', not_started:'尚未启动',
   unavailable:'无法读取', container_paused:'容器已暂停', success:'成功', error:'错误', denied:'已拒绝',
-  interrupted:'已中断', unknown:'未知'};
+  walking:'行走中', arrived:'已到达', blocked:'受阻', superseded:'已改道', interrupted:'已中断', suspended:'已挂起', unknown:'未知'};
+const monitorClock = new Intl.DateTimeFormat('zh-CN', {
+  timeZone: 'Asia/Shanghai', hourCycle: 'h23', hour: '2-digit', minute: '2-digit', second: '2-digit'
+});
 function clock(value) {
-  if (!value) return '—';
-  return new Date(typeof value === 'number' ? value * 1000 : value).toLocaleTimeString();
+  if (value == null || value === '') return '—';
+  const instant = new Date(typeof value === 'number' ? value * 1000 : value);
+  return Number.isNaN(instant.getTime()) ? '—' : monitorClock.format(instant);
 }
 function row(values) {
   const tr = document.createElement('tr');
@@ -17,6 +21,16 @@ function row(values) {
   }
   return tr;
 }
+function payload(value) {
+  const pre = document.createElement('pre');
+  pre.textContent = typeof value === 'string' ? value : JSON.stringify(value, null, 2) ?? '—';
+  return pre;
+}
+function actionLabel(call) {
+  const command = call.arguments?.command;
+  return call.tool === 'game.command' && typeof command === 'string' && command.trim()
+    ? command.trim() : call.tool;
+}
 async function refresh() {
   try {
     const response = await fetch('/api/state', {cache:'no-store', signal:AbortSignal.timeout(10000)});
@@ -25,16 +39,19 @@ async function refresh() {
     byId('updated').textContent = state.error || (state.updated ? '更新时间 ' + clock(state.updated) : '正在读取运行状态…');
     byId('agents').replaceChildren(...state.agents.map(a =>
       row([a.display_name, statuses[a.status] || a.status, a.cycle, clock(a.wake_at), a.error])));
-    const calls = state.agents.flatMap(a => a.calls.filter(c => c.tool === 'game.command')
-      .map(call => ({name:a.display_name, call})));
+    const calls = state.agents.flatMap(a => a.calls.map(call => ({name:a.display_name, call})));
     calls.sort((a,b) => (b.call.timestamp || '').localeCompare(a.call.timestamp || ''));
     byId('calls').replaceChildren(...calls.slice(0,100).map(({name,call}) => {
-      const result = document.createElement('pre');
-      result.textContent = call.error || call.result?.result || '—';
-      return row([clock(call.timestamp), name, call.arguments?.command, statuses[call.status] || call.status, result]);
+      const status = call.status === 'running' ? '调用中' : statuses[call.status] || call.status;
+      const action = document.createElement('span');
+      action.textContent = actionLabel(call) ?? '—';
+      action.title = call.tool ?? '';
+      return row([clock(call.timestamp), name, action, payload(call.arguments), status,
+        call.duration_ms == null ? '—' : call.duration_ms + ' ms',
+        payload(call.error ?? call.result ?? call.summary)]);
     }));
     byId('empty').hidden = calls.length > 0;
-    byId('commands').hidden = !calls.length;
+    byId('tools').hidden = !calls.length;
   } catch (error) {
     byId('updated').textContent = '监控连接失败，正在重试 · ' + error.message;
   } finally { setTimeout(refresh, 2000); }

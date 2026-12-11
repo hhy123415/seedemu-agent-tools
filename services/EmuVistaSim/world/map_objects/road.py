@@ -6,6 +6,14 @@ from .transform import Vector3
 
 
 @dataclass
+class RoadSurface:
+    road_id: str
+    start: Vector3
+    end: Vector3
+    width: float
+
+
+@dataclass
 class Road:
     """A straight road segment described by its centerline and full width."""
 
@@ -37,9 +45,9 @@ class Road:
     @classmethod
     def generate_roads(
         cls, intersections: int, road_width: float = 8, seed: int | None = None,
-        description: str | None = None,
+        description: str | None = None, *, road_surfaces: list[RoadSurface] | None = None,
     ) -> list["Road"]:
-        """Generate a connected grid. A shared description overrides the per-segment defaults."""
+        """Generate a connected grid and optionally append its pavement segments to road_surfaces."""
         if type(intersections) is not int or intersections < 0:
             raise ValueError("路口数量必须是非负整数。")
         if not isfinite(road_width) or road_width <= 0:
@@ -59,10 +67,10 @@ class Road:
         if intersections == 0:
             dx, dy = rng.choice(directions)
             add_road((0, 0, 0), (dx * spacing, dy * spacing, 0), "这是一条独立的直路，沿途没有岔口。")
-            return roads
 
         # Grow into adjacent cells so every new junction is reachable from the first.
         junctions = {}
+        branch_axes = {}
         frontier = [(0, 0)]
         discovered = {(0, 0)}
         for _ in range(intersections):
@@ -89,8 +97,23 @@ class Road:
             # end inside their own cell so they cannot create extra junctions.
             degree = 4 - len(open_directions)
             target_degree = rng.randint(max(3, degree), 4)
-            for dx, dy in rng.sample(open_directions, target_degree - degree):
+            outer_arms = rng.sample(open_directions, target_degree - degree)
+            # Both X arms present: X runs through. Otherwise Y runs through the T.
+            missing_x_arm = any(dx and (dx, dy) not in outer_arms for dx, dy in open_directions)
+            branch_axes[center] = 0 if missing_x_arm else 1
+            for dx, dy in outer_arms:
                 length = rng.uniform(spacing / 4, spacing / 2)
                 end = (center[0] + dx * length, center[1] + dy * length, 0)
                 add_road(center, end, "这条短支路从路口伸出，走到尽头后需要原路返回。")
+        if road_surfaces is not None:
+            for road in roads:
+                axis = 0 if road.start[0] != road.end[0] else 1
+                half_width = road_width / 2 if road.end[axis] > road.start[axis] else -road_width / 2
+                start = list(map(float, road.start))
+                end = list(map(float, road.end))
+                if branch_axes.get(road.start) == axis:
+                    start[axis] += half_width
+                if branch_axes.get(road.end) == axis:
+                    end[axis] -= half_width
+                road_surfaces.append(RoadSurface(road.id, tuple(start), tuple(end), road.width))
         return roads

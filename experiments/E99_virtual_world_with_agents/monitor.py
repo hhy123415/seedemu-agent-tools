@@ -532,7 +532,7 @@ def make_handler(observer, dashboard=HERE / 'dashboard'):
 
 
 def main(*, default_output=HERE / 'output', default_port=8090, dashboard=HERE / 'dashboard',
-         description=__doc__):
+         description=__doc__, observer_class=Observer):
     parser = argparse.ArgumentParser(description=description)
     parser.add_argument('--output', type=Path, default=default_output)
     parser.add_argument('--port', type=int, default=default_port)
@@ -540,7 +540,7 @@ def main(*, default_output=HERE / 'output', default_port=8090, dashboard=HERE / 
     if not 1 <= args.port <= 65535:
         parser.error('port must be between 1 and 65535')
     try:
-        observer = Observer(args.output)
+        observer = observer_class(args.output)
     except (OSError, ValueError, RuntimeError, subprocess.TimeoutExpired) as error:
         parser.error(str(error))
     try:

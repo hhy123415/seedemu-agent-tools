@@ -1143,41 +1143,17 @@
   ],
   "items": [
     {
-      "id": "cafe_bench",
-      "name": "bench_model_free",
-      "transform": {
-        "base_center": [
-          5.10277,
-          19.88972,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0.0,
-          "yaw": -180.0,
-          "roll": 0.0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
-      "description": "咖啡馆门前的一张长椅，可供路人歇脚。",
-      "pickable": false
-    },
-    {
       "id": "item_1",
-      "name": "行道树",
+      "name": "街边长椅",
       "transform": {
         "base_center": [
-          -49.321643278445634,
-          6.4658532608335815,
+          29.082298790969713,
+          -5.801779328667881,
           0.0
         ],
         "rotation": {
           "pitch": 0,
-          "yaw": -90.0,
+          "yaw": 90.0,
           "roll": 0
         },
         "scale": [
@@ -1186,21 +1162,22 @@
           1.0
         ]
       },
-      "description": "枝叶在路边投下一片树荫。",
+      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
+      "description": "供行人休息的长椅。",
       "pickable": false
     },
     {
       "id": "item_2",
-      "name": "行道树",
+      "name": "街边长椅",
       "transform": {
         "base_center": [
-          45.60016841500895,
-          -50.15282738980929,
+          46.46288652240827,
+          -13.35609927289854,
           0.0
         ],
         "rotation": {
           "pitch": 0,
-          "yaw": -180.0,
+          "yaw": 180.0,
           "roll": 0
         },
         "scale": [
@@ -1209,248 +1186,17 @@
           1.0
         ]
       },
-      "description": "枝叶在路边投下一片树荫。",
+      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
+      "description": "供行人休息的长椅。",
       "pickable": false
     },
     {
       "id": "item_3",
-      "name": "行道树",
-      "transform": {
-        "base_center": [
-          30.996847037253623,
-          -45.28397849773573,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "枝叶在路边投下一片树荫。",
-      "pickable": false
-    },
-    {
-      "id": "item_4",
-      "name": "行道树",
-      "transform": {
-        "base_center": [
-          6.851608375162868,
-          11.821891911008425,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 180.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "枝叶在路边投下一片树荫。",
-      "pickable": false
-    },
-    {
-      "id": "item_5",
-      "name": "行道树",
-      "transform": {
-        "base_center": [
-          -9.56878938187197,
-          -6.639571897827265,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "枝叶在路边投下一片树荫。",
-      "pickable": false
-    },
-    {
-      "id": "item_6",
       "name": "街边长椅",
       "transform": {
         "base_center": [
-          33.45576800032408,
-          -24.507253938527356,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": -0.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
-      "description": "供行人休息的长椅。",
-      "pickable": false
-    },
-    {
-      "id": "item_7",
-      "name": "街边长椅",
-      "transform": {
-        "base_center": [
-          34.30587551122853,
-          -47.95876717986421,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 0.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
-      "description": "供行人休息的长椅。",
-      "pickable": false
-    },
-    {
-      "id": "item_8",
-      "name": "行道树",
-      "transform": {
-        "base_center": [
-          -48.67223514868467,
-          -6.716081190484459,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "枝叶在路边投下一片树荫。",
-      "pickable": false
-    },
-    {
-      "id": "item_9",
-      "name": "行道树",
-      "transform": {
-        "base_center": [
-          33.38499517328956,
-          -5.846190632235505,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": -0.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "枝叶在路边投下一片树荫。",
-      "pickable": false
-    },
-    {
-      "id": "item_10",
-      "name": "口袋书",
-      "transform": {
-        "base_center": [
-          23.918205544625064,
-          4.435058136294498,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": -90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "一本可以随身携带的小书。",
-      "pickable": true
-    },
-    {
-      "id": "item_11",
-      "name": "行道树",
-      "transform": {
-        "base_center": [
-          74.46898584139149,
-          16.51676008101453,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": -0.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "枝叶在路边投下一片树荫。",
-      "pickable": false
-    },
-    {
-      "id": "item_12",
-      "name": "行道树",
-      "transform": {
-        "base_center": [
-          -5.56003331040565,
-          -5.254176213722182,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "枝叶在路边投下一片树荫。",
-      "pickable": false
-    },
-    {
-      "id": "item_13",
-      "name": "街边长椅",
-      "transform": {
-        "base_center": [
-          -52.32832152889676,
-          -34.36889536390043,
+          -49.135985004438936,
+          6.765853260833581,
           0.0
         ],
         "rotation": {
@@ -1467,287 +1213,232 @@
       "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
       "description": "供行人休息的长椅。",
       "pickable": false
+    }
+  ],
+  "road_surfaces": [
+    {
+      "road_id": "road_1",
+      "start": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "end": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "width": 8
     },
     {
-      "id": "item_14",
-      "name": "行道树",
-      "transform": {
-        "base_center": [
-          -30.259527308522554,
-          -46.38330815107442,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "枝叶在路边投下一片树荫。",
-      "pickable": false
+      "road_id": "road_2",
+      "start": [
+        0.0,
+        4.0,
+        0.0
+      ],
+      "end": [
+        0.0,
+        16.766994874229113,
+        0.0
+      ],
+      "width": 8
     },
     {
-      "id": "item_15",
-      "name": "口袋书",
-      "transform": {
-        "base_center": [
-          23.497025250906436,
-          -5.459192205938632,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "一本可以随身携带的小书。",
-      "pickable": true
+      "road_id": "road_3",
+      "start": [
+        40.0,
+        0.0,
+        0.0
+      ],
+      "end": [
+        80.0,
+        0.0,
+        0.0
+      ],
+      "width": 8
     },
     {
-      "id": "item_16",
-      "name": "行道树",
-      "transform": {
-        "base_center": [
-          3.611935885545043,
-          -5.512095210860078,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "枝叶在路边投下一片树荫。",
-      "pickable": false
+      "road_id": "road_4",
+      "start": [
+        40.0,
+        -36.0,
+        0.0
+      ],
+      "end": [
+        40.0,
+        -4.0,
+        0.0
+      ],
+      "width": 8
     },
     {
-      "id": "item_17",
-      "name": "街边长椅",
-      "transform": {
-        "base_center": [
-          -34.79892318507768,
-          -46.61205618512794,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
-      "description": "供行人休息的长椅。",
-      "pickable": false
+      "road_id": "road_5",
+      "start": [
+        40.0,
+        -40.0,
+        0.0
+      ],
+      "end": [
+        52.18637974803603,
+        -40.0,
+        0.0
+      ],
+      "width": 8
     },
     {
-      "id": "item_18",
-      "name": "口袋书",
-      "transform": {
-        "base_center": [
-          45.36531435703862,
-          -29.95320917675669,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 180.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "一本可以随身携带的小书。",
-      "pickable": true
+      "road_id": "road_6",
+      "start": [
+        40.0,
+        -44.0,
+        0.0
+      ],
+      "end": [
+        40.0,
+        -55.053552881033625,
+        0.0
+      ],
+      "width": 8
     },
     {
-      "id": "item_19",
-      "name": "街边长椅",
-      "transform": {
-        "base_center": [
-          45.328693936143644,
-          -33.767269476878255,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": -90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
-      "description": "供行人休息的长椅。",
-      "pickable": false
+      "road_id": "road_7",
+      "start": [
+        40.0,
+        -40.0,
+        0.0
+      ],
+      "end": [
+        29.734640303161363,
+        -40.0,
+        0.0
+      ],
+      "width": 8
     },
     {
-      "id": "item_20",
-      "name": "口袋书",
-      "transform": {
-        "base_center": [
-          57.74797750411689,
-          -4.491058993144787,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "一本可以随身携带的小书。",
-      "pickable": true
+      "road_id": "road_8",
+      "start": [
+        -40.0,
+        0.0,
+        0.0
+      ],
+      "end": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "width": 8
     },
     {
-      "id": "item_21",
-      "name": "街边长椅",
-      "transform": {
-        "base_center": [
-          -47.76441005004691,
-          -47.02439715791899,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
-      "description": "供行人休息的长椅。",
-      "pickable": false
+      "road_id": "road_9",
+      "start": [
+        -40.0,
+        0.0,
+        0.0
+      ],
+      "end": [
+        -52.204406220406966,
+        0.0,
+        0.0
+      ],
+      "width": 8
     },
     {
-      "id": "item_22",
-      "name": "行道树",
-      "transform": {
-        "base_center": [
-          45.577365504709874,
-          -45.9227402728508,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": -180.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "枝叶在路边投下一片树荫。",
-      "pickable": false
+      "road_id": "road_10",
+      "start": [
+        80.0,
+        0.0,
+        0.0
+      ],
+      "end": [
+        93.40250516517992,
+        0.0,
+        0.0
+      ],
+      "width": 8
     },
     {
-      "id": "item_23",
-      "name": "街边长椅",
-      "transform": {
-        "base_center": [
-          -48.0575015707015,
-          -34.49761675648837,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": -90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
-      "description": "供行人休息的长椅。",
-      "pickable": false
+      "road_id": "road_11",
+      "start": [
+        80.0,
+        -4.0,
+        0.0
+      ],
+      "end": [
+        80.0,
+        -11.554794998117815,
+        0.0
+      ],
+      "width": 8
     },
     {
-      "id": "item_24",
-      "name": "街边长椅",
-      "transform": {
-        "base_center": [
-          73.21047970493896,
-          -6.47106319161005,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "asset_path": "/Game/Fab/Bench_Model_Free/bench_model_free/StaticMeshes/bench_model_free.bench_model_free",
-      "description": "供行人休息的长椅。",
-      "pickable": false
+      "road_id": "road_12",
+      "start": [
+        80.0,
+        4.0,
+        0.0
+      ],
+      "end": [
+        80.0,
+        19.57213072206781,
+        0.0
+      ],
+      "width": 8
     },
     {
-      "id": "item_25",
-      "name": "口袋书",
-      "transform": {
-        "base_center": [
-          -23.810488167796215,
-          -5.442054303512979,
-          0.0
-        ],
-        "rotation": {
-          "pitch": 0,
-          "yaw": 90.0,
-          "roll": 0
-        },
-        "scale": [
-          1.0,
-          1.0,
-          1.0
-        ]
-      },
-      "description": "一本可以随身携带的小书。",
-      "pickable": true
+      "road_id": "road_13",
+      "start": [
+        -40.0,
+        -36.0,
+        0.0
+      ],
+      "end": [
+        -40.0,
+        -4.0,
+        0.0
+      ],
+      "width": 8
+    },
+    {
+      "road_id": "road_14",
+      "start": [
+        -40.0,
+        -40.0,
+        0.0
+      ],
+      "end": [
+        -29.03283623166536,
+        -40.0,
+        0.0
+      ],
+      "width": 8
+    },
+    {
+      "road_id": "road_15",
+      "start": [
+        -40.0,
+        -44.0,
+        0.0
+      ],
+      "end": [
+        -40.0,
+        -58.4749436634746,
+        0.0
+      ],
+      "width": 8
+    },
+    {
+      "road_id": "road_16",
+      "start": [
+        -40.0,
+        -40.0,
+        0.0
+      ],
+      "end": [
+        -56.03726031366891,
+        -40.0,
+        0.0
+      ],
+      "width": 8
     }
   ]
 }

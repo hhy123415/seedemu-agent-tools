@@ -85,6 +85,17 @@ class Player:
                 return f"已拾取 {item.name}（{item.id}）。"
         return f"身边 1.5 {world.unit} 内找不到物品 {item_id}。"
 
+    MOVE_USAGE = "请输入三个有限坐标，例如 move 10 18 0。"
+
+    @staticmethod
+    def move_target(words):
+        if len(words) != 2:
+            raise ValueError(Player.MOVE_USAGE)
+        x, y, z = map(float, words[1].replace(",", " ").replace("，", " ").split())
+        if not all(isfinite(n) for n in (x, y, z)):
+            raise ValueError(Player.MOVE_USAGE)
+        return x, y, z
+
     def execute(self, command: str, world: "WorldMap") -> str:
         words = command.split(maxsplit=1)
         if words and words[0].lower() == "look" and len(words) == 1:
@@ -100,12 +111,8 @@ class Player:
                 return self.pickup(item_id, world)
             return self.inspect(item_id, world)
         if words and words[0].lower() == "move":
-            if len(words) == 2:
-                try:
-                    values = words[1].replace(",", " ").replace("，", " ").split()
-                    x, y, z = map(float, values)
-                    return self.move((x, y, z), world)
-                except ValueError:
-                    pass
-            return "请输入三个有限坐标，例如 move 10 18 0。"
+            try:
+                return self.move(self.move_target(words), world)
+            except ValueError:
+                return self.MOVE_USAGE
         return "可用命令：look、move x y z、inspect 物品ID、get 物品ID、inventory。"
